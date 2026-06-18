@@ -1,0 +1,2326 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aero-tech">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Broccoli Growing × Sweepstakes</title>
+    <style>:root,
+[data-theme="citrus"] {
+  --accent: #f15a24;
+  --accent-strong: #b83b13;
+  --accent-soft: #fff0e8;
+  --bg: #fbf8f2;
+  --panel: #ffffff;
+  --panel-alt: #fffaf3;
+  --input: #ffffff;
+  --text: #181614;
+  --muted: #6f675d;
+  --line: #e7ded1;
+  --shadow: 0 18px 48px rgba(37, 28, 18, 0.08);
+}
+
+[data-theme="enterprise"] {
+  --accent: #2563eb;
+  --accent-strong: #173f9f;
+  --accent-soft: #eaf1ff;
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --panel-alt: #f1f5fb;
+  --input: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --line: #dce4f0;
+  --shadow: 0 18px 48px rgba(23, 32, 51, 0.08);
+}
+
+[data-theme="graphite"] {
+  --accent: #c79a3b;
+  --accent-strong: #7d5b18;
+  --accent-soft: #f7ecd6;
+  --bg: #f4f1eb;
+  --panel: #ffffff;
+  --panel-alt: #fbf7ee;
+  --input: #ffffff;
+  --text: #151515;
+  --muted: #6b6458;
+  --line: #ded5c6;
+  --shadow: 0 18px 48px rgba(21, 21, 21, 0.09);
+}
+
+[data-theme="growth"] {
+  --accent: #0f8b6f;
+  --accent-strong: #075b48;
+  --accent-soft: #e5f5f1;
+  --bg: #f7faf8;
+  --panel: #ffffff;
+  --panel-alt: #f0f8f5;
+  --input: #ffffff;
+  --text: #14231f;
+  --muted: #60736e;
+  --line: #dbe8e3;
+  --shadow: 0 18px 48px rgba(20, 35, 31, 0.08);
+}
+
+[data-theme="signal"] {
+  --accent: #df1f2d;
+  --accent-strong: #9f121d;
+  --accent-soft: #ffe9eb;
+  --bg: #fbf8f7;
+  --panel: #ffffff;
+  --panel-alt: #fff4f4;
+  --input: #ffffff;
+  --text: #171313;
+  --muted: #706466;
+  --line: #eadadb;
+  --shadow: 0 18px 48px rgba(45, 20, 20, 0.08);
+}
+
+[data-theme="midnight"] {
+  --accent: #7dd3fc;
+  --accent-strong: #bae6fd;
+  --accent-soft: #0f2a3b;
+  --bg: #090d14;
+  --panel: #111827;
+  --panel-alt: #0f172a;
+  --input: #0b1220;
+  --text: #f8fafc;
+  --muted: #a7b4c8;
+  --line: #263244;
+  --shadow: 0 20px 54px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="aero-tech"] {
+  --accent: #ff6a2a;
+  --accent-strong: #0c5ce6;
+  --accent-soft: rgba(255, 106, 42, 0.10);
+  --bg: #f5f8fb;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-alt: rgba(248, 251, 255, 0.86);
+  --input: #ffffff;
+  --text: #111827;
+  --muted: #637083;
+  --line: rgba(80, 101, 132, 0.16);
+  --shadow: 0 24px 70px rgba(39, 69, 112, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --cyan: #20c7ff;
+  --green: #2ccf8f;
+  --pink: #ff6ea8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 24px 70px rgba(39, 69, 112, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+  50% {
+    box-shadow: 0 30px 90px rgba(12, 92, 230, 0.25), 0 0 40px rgba(32, 199, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+  100% {
+    box-shadow: 0 24px 70px rgba(39, 69, 112, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+}
+
+@keyframes rotateInYup {
+  from {
+    opacity: 0;
+    transform: rotateY(-30deg) rotateX(10deg) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) rotateX(0) translateY(0);
+  }
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);
+  }
+  25% {
+    transform: perspective(1000px) rotateX(2deg) rotateY(3deg) translateY(-5px);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-2deg) rotateY(-3deg) translateY(0px);
+  }
+  75% {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-3px);
+  }
+}
+
+@keyframes shimmer3d {
+  0% {
+    text-shadow:
+      0 0 10px rgba(32, 199, 255, 0.5),
+      2px 2px 5px rgba(39, 69, 112, 0.3),
+      -2px -2px 5px rgba(255, 255, 255, 0.8);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(32, 199, 255, 0.8),
+      3px 3px 8px rgba(39, 69, 112, 0.4),
+      -3px -3px 8px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    text-shadow:
+      0 0 10px rgba(32, 199, 255, 0.5),
+      2px 2px 5px rgba(39, 69, 112, 0.3),
+      -2px -2px 5px rgba(255, 255, 255, 0.8);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+[data-theme="aero-tech"] body {
+  background:
+    linear-gradient(rgba(16, 38, 72, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 38, 72, 0.035) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(236, 245, 255, 0.72) 42%, rgba(255, 241, 231, 0.72) 100%),
+    #f7fafc;
+  background-size: 44px 44px, 44px 44px, auto, auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.quotePage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  transition: grid-template-columns 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quotePage.nav-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quoteNav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 30px 24px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  overflow-y: auto;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.quoteNav.hidden {
+  transform: translateX(-100%);
+  position: fixed;
+  width: 280px;
+  left: 0;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.quoteNav.hidden.show {
+  transform: translateX(0);
+}
+
+[data-theme="aero-tech"] .quoteNav {
+  border-right-color: rgba(12, 92, 230, 0.12);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px);
+}
+
+.quoteNav__brand {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.quoteNav__sub {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.quoteNav__link {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+  margin: 0 -8px;
+  padding: 12px 8px;
+}
+
+.quoteNav__link:hover {
+  background: rgba(12, 92, 230, 0.08);
+  transform: translateX(4px);
+  border-color: rgba(12, 92, 230, 0.3);
+}
+
+.quoteNav__link.active {
+  color: var(--accent-strong);
+  background: rgba(12, 92, 230, 0.12);
+  font-weight: 600;
+  border-color: rgba(12, 92, 230, 0.4);
+  animation: slideInLeft 0.4s ease-out;
+  box-shadow: inset 8px 0 20px rgba(12, 92, 230, 0.12);
+}
+
+.quoteNav__link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height 0.3s ease;
+  border-radius: 2px;
+}
+
+.quoteNav__link:hover::before,
+.quoteNav__link.active::before {
+  height: 20px;
+}
+
+.quoteNav__link span {
+  min-width: 24px;
+  color: var(--accent);
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.navToggleBtn {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  z-index: 101;
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(12, 92, 230, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+  font-size: 0;
+}
+
+.quotePage.nav-hidden .navToggleBtn {
+  display: flex;
+}
+
+.navToggleBtn:hover {
+  background: rgba(12, 92, 230, 0.08);
+  border-color: rgba(12, 92, 230, 0.5);
+  transform: scale(1.05);
+}
+
+.navToggleBtn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent-strong);
+  border-radius: 1px;
+  transition: all 0.3s ease;
+}
+
+.navToggleBtn.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navToggleBtn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navToggleBtn.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.quoteMain {
+  min-width: 0;
+  padding: 0 48px;
+  transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quotePage.nav-hidden .quoteMain {
+  padding: 0 48px;
+}
+
+.quoteSection {
+  min-height: 88vh;
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+  animation: fadeInUp 0.8s ease-out;
+  opacity: 0;
+  animation-fill-mode: both;
+}
+
+.quoteSection:nth-child(1) { animation-delay: 0.1s; }
+.quoteSection:nth-child(2) { animation-delay: 0.2s; }
+.quoteSection:nth-child(3) { animation-delay: 0.3s; }
+.quoteSection:nth-child(n+4) { animation-delay: 0.4s; }
+
+[data-theme="aero-tech"] .quoteSection {
+  border-bottom-color: rgba(39, 69, 112, 0.10);
+}
+
+.quoteSection--cover {
+  display: flex;
+  min-height: 96vh;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quoteSection--thanks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.quoteKicker,
+.quoteSectionNo {
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.quoteTitle {
+  max-width: 980px;
+  margin: 14px 0 18px;
+  font-size: 58px;
+  line-height: 1;
+  animation: rotateInYup 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  font-family: -apple-system, "SF Pro Rounded", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+[data-theme="aero-tech"] .quoteTitle {
+  max-width: 1040px;
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 #ccc,
+    0 2px 0 #c9c9c9,
+    0 3px 0 #bbb,
+    0 4px 0 #b9b9b9,
+    0 5px 0 #aaa,
+    0 6px 1px rgba(0, 0, 0, 0.1),
+    0 0 5px rgba(32, 199, 255, 0.3),
+    2px 2px 3px rgba(39, 69, 112, 0.2),
+    -2px -2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(32, 199, 255, 0.2);
+  font-weight: 800;
+  letter-spacing: 0px;
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(20px);
+  filter: drop-shadow(0 10px 15px rgba(32, 199, 255, 0.15));
+}
+
+[data-theme="aero-tech"] .quoteSection:hover .quoteTitle {
+  text-shadow:
+    0 1px 0 #ccc,
+    0 2px 0 #c9c9c9,
+    0 3px 0 #bbb,
+    0 4px 0 #b9b9b9,
+    0 5px 0 #aaa,
+    0 6px 0 #999,
+    0 7px 0 #888,
+    0 8px 1px rgba(0, 0, 0, 0.15),
+    0 0 30px rgba(32, 199, 255, 0.8),
+    3px 3px 8px rgba(39, 69, 112, 0.4),
+    -3px -3px 8px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset -2px -2px 0 rgba(32, 199, 255, 0.3);
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(20px);
+  filter: drop-shadow(0 10px 15px rgba(32, 199, 255, 0.15));
+}
+
+.quoteLead {
+  max-width: 940px;
+  color: var(--muted);
+  font-size: 21px;
+  line-height: 1.75;
+}
+
+.quoteSectionTitle {
+  margin: 8px 0 20px;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.quoteText {
+  max-width: 960px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.85;
+  animation: fadeInUp 0.7s ease-out both;
+}
+
+.quoteText:nth-of-type(2) { animation-delay: 0.1s; }
+.quoteText:nth-of-type(3) { animation-delay: 0.2s; }
+.quoteText:nth-of-type(n+4) { animation-delay: 0.3s; }
+
+.quoteBlockHeading {
+  margin: 32px 0 18px;
+  color: var(--accent-strong);
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+.quoteBlockSubheading {
+  margin: 26px 0 16px;
+  color: var(--accent);
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.quoteTableTitle {
+  margin: 30px 0 14px;
+  color: var(--text);
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.quoteText p {
+  margin: 0 0 14px;
+}
+
+.quoteText ul {
+  margin: 10px 0 18px;
+  padding-left: 20px;
+}
+
+.quoteGrid {
+  display: grid;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.quoteGrid > * {
+  min-width: 0;
+}
+
+.quoteGrid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quoteGrid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quoteGrid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.quoteMetric,
+.quoteCard,
+.quoteNote {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+[data-theme="aero-tech"] .quoteMetric,
+[data-theme="aero-tech"] .quoteCard,
+[data-theme="aero-tech"] .quoteNote,
+[data-theme="aero-tech"] .quoteTableWrap {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(80, 101, 132, 0.16);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(247, 251, 255, 0.56)),
+    var(--panel);
+  transform: translateZ(0);
+  backdrop-filter: blur(18px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+[data-theme="aero-tech"] .quoteGrid > :nth-child(1) { animation-delay: 0.1s; }
+[data-theme="aero-tech"] .quoteGrid > :nth-child(2) { animation-delay: 0.15s; }
+[data-theme="aero-tech"] .quoteGrid > :nth-child(3) { animation-delay: 0.2s; }
+[data-theme="aero-tech"] .quoteGrid > :nth-child(4) { animation-delay: 0.25s; }
+[data-theme="aero-tech"] .quoteGrid > :nth-child(n+5) { animation-delay: 0.3s; }
+
+[data-theme="aero-tech"] .quoteMetric:hover,
+[data-theme="aero-tech"] .quoteCard:hover,
+[data-theme="aero-tech"] .quoteTableWrap:hover {
+  transform: translateY(-8px);
+  border-color: rgba(12, 92, 230, 0.32);
+  box-shadow: 0 36px 100px rgba(39, 69, 112, 0.22), 0 0 50px rgba(32, 199, 255, 0.14);
+}
+
+[data-theme="aero-tech"] .quoteMetric::before,
+[data-theme="aero-tech"] .quoteCard::before,
+[data-theme="aero-tech"] .quoteTableWrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(32, 199, 255, 0.16), transparent 28%, transparent 72%, rgba(255, 106, 42, 0.12));
+  opacity: 0.58;
+}
+
+[data-theme="aero-tech"] .quoteMetric > *,
+[data-theme="aero-tech"] .quoteCard > *,
+[data-theme="aero-tech"] .quoteTableWrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+.quoteMetric {
+  padding: 20px;
+  min-width: 0;
+}
+
+.quoteMetric span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quoteMetric strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quoteCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.quoteCard__index {
+  display: none;
+}
+
+.quoteCard__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.quoteCard__icon {
+  flex: 0 0 auto;
+  min-width: 42px;
+  margin: 0;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: right;
+}
+
+[data-theme="aero-tech"] .quoteCard__icon,
+[data-theme="aero-tech"] .quoteNav__link span,
+[data-theme="aero-tech"] .quoteSectionNo,
+[data-theme="aero-tech"] .quoteKicker {
+  color: var(--accent-strong);
+}
+
+.quoteCard h3,
+.quoteNote h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quoteCard p,
+.quoteNote p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quoteTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quoteTags li {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quoteTableWrap {
+  overflow-x: auto;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.quoteTable {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.quoteTable th,
+.quoteTable td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  transition: all 0.3s ease;
+}
+
+.quoteTable th {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.quoteTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.quoteTable tbody tr {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quoteTable tbody tr:hover {
+  background: rgba(12, 92, 230, 0.06);
+}
+
+.quoteTable tbody tr:hover td {
+  color: var(--accent-strong);
+  border-color: rgba(12, 92, 230, 0.2);
+}
+
+.quoteLink {
+  color: var(--accent-strong);
+  font-weight: 800;
+  position: relative;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.quoteLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.quoteLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.quoteLink:hover::after {
+  width: 100%;
+}
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quoteTableWrap--creatorExamples {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="aero-tech"] .quoteTableWrap--creatorExamples {
+  overflow: visible;
+  background: transparent;
+}
+
+.quoteTableWrap--creatorExamples .quoteTable {
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+.quoteTableWrap--creatorExamples th {
+  padding: 0 16px 6px;
+  border-bottom: 0;
+  background: transparent;
+  font-size: 17px;
+}
+
+.quoteTableWrap--creatorExamples td {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+[data-theme="aero-tech"] .quoteTableWrap--creatorExamples td {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.quoteFlowFrame {
+  margin-top: 28px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.quoteFlowFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+[data-theme="aero-tech"] .quoteFlowFrame {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(237, 247, 255, 0.74)),
+    rgba(255, 255, 255, 0.86);
+  border-color: rgba(12, 92, 230, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.visualRef {
+  margin: 28px 0 8px;
+}
+
+.visualRef__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.visualRef__head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.visualRef__head p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.creatorRefs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.creatorRef,
+.communityRef {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(80, 101, 132, 0.16);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.64)),
+    rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.6s ease-out both;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.creatorRef:nth-child(1) { animation-delay: 0.1s; }
+.creatorRef:nth-child(2) { animation-delay: 0.15s; }
+.creatorRef:nth-child(3) { animation-delay: 0.2s; }
+.creatorRef:nth-child(4) { animation-delay: 0.25s; }
+.creatorRef:nth-child(5) { animation-delay: 0.3s; }
+
+.communityRef:nth-child(1) { animation-delay: 0.1s; }
+.communityRef:nth-child(2) { animation-delay: 0.15s; }
+.communityRef:nth-child(3) { animation-delay: 0.2s; }
+.communityRef:nth-child(4) { animation-delay: 0.25s; }
+
+.creatorRef:hover,
+.communityRef:hover {
+  transform: translateY(-6px);
+  border-color: rgba(12, 92, 230, 0.24);
+  box-shadow: 0 32px 80px rgba(39, 69, 112, 0.16), 0 0 32px rgba(32, 199, 255, 0.12);
+}
+
+.creatorRef {
+  min-height: 340px;
+  padding: 12px;
+}
+
+.creatorRef__screen {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  border: 1px solid rgba(80, 101, 132, 0.14);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.creatorRef__hero {
+  height: 140px;
+  border-radius: 9px 9px 0 0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  background:
+    linear-gradient(135deg, var(--mockA, #64d8ff) 0%, var(--mockB, #ff8a4c) 100%);
+}
+
+/* TikTok 风格的视频播放数和点赞数显示 */
+.creatorRef__hero::before {
+  content: attr(data-stats);
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.creatorRef__hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+}
+
+.creatorRef__profile {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 10px;
+}
+
+.creatorRef__avatar {
+  width: 42px;
+  height: 42px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mockB, #ff8a4c), var(--mockA, #64d8ff));
+  box-shadow: 0 8px 22px rgba(39,69,112,.16);
+}
+
+.creatorRef__handle {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.creatorRef__meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.creatorRef__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+
+.creatorRef__chips span,
+.communityRef__chip {
+  border: 1px solid rgba(12, 92, 230, 0.12);
+  border-radius: 999px;
+  background: rgba(237, 247, 255, 0.88);
+  color: #285074;
+  padding: 5px 7px;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.creatorRef__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: auto;
+  padding: 10px;
+}
+
+.creatorRef__tile {
+  height: 42px;
+  border-radius: 7px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.35), rgba(255,255,255,0)),
+    linear-gradient(135deg, color-mix(in srgb, var(--mockA, #64d8ff) 72%, white), color-mix(in srgb, var(--mockB, #ff8a4c) 70%, white));
+}
+
+.creatorRef h4,
+.communityRef h4 {
+  margin: 12px 0 7px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.creatorRef p,
+.communityRef p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+
+.communityRefs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.communityRef {
+  min-height: 270px;
+  padding: 14px;
+}
+
+.communityRef__mock {
+  min-height: 180px;
+  border: 1px solid rgba(80, 101, 132, 0.14);
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--mockA, #64d8ff) 18%, transparent), transparent 42%),
+    #fff;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.communityRef__mock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(237,247,255,0.4));
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.communityRef__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.communityRef__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--mockA, #64d8ff), var(--mockB, #ff8a4c));
+  box-shadow: 0 9px 22px rgba(39,69,112,.15);
+}
+
+.communityRef__line {
+  height: 8px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: #e7eef7;
+}
+
+.communityRef__line--short {
+  width: 62%;
+}
+
+.communityRef__body {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.communityRef__box {
+  border-radius: 8px;
+  background: rgba(237, 247, 255, 0.86);
+  color: #3b4b5d;
+  padding: 8px 9px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.quoteTableWrap--creatorExamples td:first-child {
+  border-left: 1px solid var(--line);
+  border-radius: 8px 0 0 8px;
+}
+
+.quoteTableWrap--creatorExamples td:last-child {
+  border-right: 1px solid var(--line);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.quoteTableWrap--creatorExamples th:nth-child(1),
+.quoteTableWrap--creatorExamples td:nth-child(1) {
+  width: 18%;
+}
+
+.quoteTableWrap--creatorExamples th:nth-child(2),
+.quoteTableWrap--creatorExamples td:nth-child(2) {
+  width: 10%;
+}
+
+.quoteTableWrap--creatorExamples th:nth-child(3),
+.quoteTableWrap--creatorExamples td:nth-child(3) {
+  width: 20%;
+}
+
+.quoteTable tfoot td {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.quoteBars {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.quoteBar {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 92px;
+  gap: 14px;
+  align-items: center;
+}
+
+.quoteBar b {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.quoteBar em {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.quoteThanks h2 {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 68px;
+  line-height: 1;
+}
+
+.quoteThanks p {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.55;
+}
+
+.quoteThanks small {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.quoteError {
+  max-width: 720px;
+  margin: 80px auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+[data-edit-path] {
+  border-radius: 6px;
+  outline: 0 solid transparent;
+  transition: background-color 0.15s ease, outline-color 0.15s ease;
+}
+
+[data-edit-path]:hover {
+  background: color-mix(in srgb, var(--accent-soft) 58%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+[data-edit-path]:focus {
+  background: var(--panel);
+  outline: 2px solid var(--accent);
+}
+
+@media (max-width: 980px) {
+  .quotePage {
+    display: block;
+  }
+
+  .quoteNav {
+    position: relative;
+    height: auto;
+  }
+
+  .quoteMain {
+    padding: 0 22px;
+  }
+
+  .quoteSection {
+    min-height: auto;
+    padding: 52px 0;
+  }
+
+  .quoteTitle {
+    font-size: 38px;
+  }
+
+  .quoteSectionTitle {
+    font-size: 30px;
+  }
+
+  .quoteGrid--2,
+  .quoteGrid--3,
+  .quoteGrid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .creatorRefs,
+  .communityRefs {
+    grid-template-columns: 1fr;
+  }
+
+  .visualRef__head {
+    display: block;
+  }
+
+  .visualRef__head p {
+    margin-top: 8px;
+  }
+
+  .quoteBar {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+  </head>
+  <body>
+    <div id="quote-root"></div>
+    <script>
+      const themeNames = {
+  citrus: "橙白黑",
+  enterprise: "蓝白灰",
+  graphite: "黑金",
+  growth: "绿白深灰",
+  signal: "红黑白",
+  midnight: "深色曜黑"
+};
+
+const createBlankSection = () => ({
+  id: `section-${crypto.randomUUID().slice(0, 8)}`,
+  title: "新增模块",
+  blocks: [
+    {
+      type: "text",
+      text: "在这里填写模块内容。"
+    }
+  ]
+});
+
+const createBlankBlock = (type = "text") => {
+  const common = { type };
+  if (type === "text") return { ...common, text: "填写正文内容。" };
+  if (type === "heading") return { ...common, text: "小结大标题" };
+  if (type === "subheading") return { ...common, text: "小结小标题" };
+  if (type === "label") return { ...common, text: "表格标签" };
+  if (type === "cards") {
+    return {
+      ...common,
+      columns: 3,
+      items: [{ title: "新卡片", icon: "*", body: "填写说明。" }]
+    };
+  }
+  if (type === "table") {
+    return {
+      ...common,
+      title: "新表格",
+      columns: ["项目", "说明"],
+      rows: [["示例项目", "示例说明"]]
+    };
+  }
+  if (type === "budget") {
+    return {
+      ...common,
+      title: "预算表",
+      rows: [{ config: "新增配置", type: "KOC", detail: "", billing: "", count: 0, views: 0, cost: 0 }]
+    };
+  }
+  if (type === "tags") return { ...common, items: ["#NewTopic"] };
+  if (type === "metrics") return { ...common, items: [{ label: "指标", value: "0" }] };
+  return { ...common, text: "填写内容。" };
+};
+
+const normalizeDoc = (doc) => {
+  const next = structuredClone(doc || {});
+  next.meta = {
+    project: "",
+    subtitle: "",
+    client: "",
+    vendor: "",
+    platform: "",
+    cycle: "",
+    confidentiality: "",
+    ...(next.meta || {})
+  };
+  next.theme = next.theme || "citrus";
+  next.sections = Array.isArray(next.sections) ? next.sections : [];
+  next.sections = next.sections.map((section, index) => ({
+    id: section.id || `section-${index + 1}`,
+    title: section.title || `模块 ${index + 1}`,
+    navTitle: section.navTitle || section.title || `模块 ${index + 1}`,
+    layout: section.layout || "standard",
+    blocks: Array.isArray(section.blocks) ? section.blocks : []
+  }));
+  return next;
+};
+
+const computeTotals = (doc) => {
+  const totals = { count: 0, views: 0, cost: 0 };
+  for (const section of doc.sections || []) {
+    for (const block of section.blocks || []) {
+      if (block.type !== "budget") continue;
+      for (const row of block.rows || []) {
+        totals.count += Number(row.count || 0);
+        totals.views += parseNumber(row.views);
+        totals.cost += parseNumber(row.cost);
+      }
+    }
+  }
+  return totals;
+};
+
+const formatNumber = (value) => new Intl.NumberFormat("en-US").format(Number(value || 0));
+
+const formatCompact = (value, plus = false) => {
+  const number = Number(value || 0);
+  const suffix = plus ? "+" : "";
+  if (number >= 1000000) return `${trimDecimal(number / 1000000)}M${suffix}`;
+  if (number >= 1000) return `${trimDecimal(number / 1000)}K${suffix}`;
+  return `${formatNumber(number)}${suffix}`;
+};
+
+const renderQuote = (rawDoc, options = {}) => {
+  const doc = normalizeDoc(rawDoc);
+  const totals = computeTotals(doc);
+  const nav = doc.sections
+    .map((section, index) => {
+      return `<a class="quoteNav__link" href="#${escapeAttr(section.id)}"><span>${pad(index)}</span>${escapeHtml(section.navTitle || section.title)}</a>`;
+    })
+    .join("");
+
+  const sections = doc.sections.map((section, index) => renderSection(section, index, doc, totals, options)).join("");
+  return `
+    <div class="quotePage">
+      <nav class="quoteNav">
+        <h3 class="quoteNav__brand">${escapeHtml(doc.meta.project)}</h3>
+        <p class="quoteNav__sub">${escapeHtml(doc.meta.subtitle)}</p>
+        ${nav}
+      </nav>
+      <main class="quoteMain">${sections}</main>
+    </div>
+  `;
+};
+
+const mountQuote = async ({ target, dataUrl, data, onLoaded } = {}) => {
+  const root = typeof target === "string" ? document.querySelector(target) : target;
+  if (!root) return;
+  try {
+    const doc = data || await fetchJson(dataUrl);
+    const normalized = normalizeDoc(doc);
+    document.documentElement.dataset.theme = normalized.theme;
+    root.innerHTML = renderQuote(normalized);
+    onLoaded?.(normalized);
+  } catch (error) {
+    root.innerHTML = `<div class="quoteError"><h1>页面数据没有加载成功</h1><p>${escapeHtml(error.message)}</p></div>`;
+  }
+};
+
+const fetchJson = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`找不到数据文件：${url}`);
+  return response.json();
+};
+
+const renderSection = (section, index, doc, totals, options) => {
+  if (section.layout === "cover") {
+    return `
+      <section class="quoteSection quoteSection--cover" id="${escapeAttr(section.id)}">
+        <p class="quoteKicker">${escapeHtml(doc.meta.pageType || "Social Media Strategy")}</p>
+        <h1 class="quoteTitle" ${editAttrs(options, "/meta/project")}>${escapeHtml(doc.meta.project)}</h1>
+        ${section.blocks.map((block, blockIndex) => renderBlock(block, doc, totals, options, index, blockIndex)).join("")}
+      </section>
+    `;
+  }
+  if (section.layout === "thanks") {
+    return `
+      <section class="quoteSection quoteSection--thanks" id="${escapeAttr(section.id)}">
+        <div class="quoteThanks">
+          <h2>THANKS</h2>
+          ${section.blocks.map((block, blockIndex) => renderBlock(block, doc, totals, options, index, blockIndex)).join("")}
+          <small>${escapeHtml(doc.meta.confidentiality)}</small>
+        </div>
+      </section>
+    `;
+  }
+  return `
+    <section class="quoteSection" id="${escapeAttr(section.id)}">
+      <p class="quoteSectionNo">SECTION ${pad(index)}</p>
+      <h2 class="quoteSectionTitle" ${editAttrs(options, `/sections/${index}/title`)}>${escapeHtml(section.title)}</h2>
+      ${section.blocks.map((block, blockIndex) => renderBlock(block, doc, totals, options, index, blockIndex)).join("")}
+    </section>
+  `;
+};
+
+const renderBlock = (block, doc, totals, options, sectionIndex, blockIndex) => {
+  const base = `/sections/${sectionIndex}/blocks/${blockIndex}`;
+  if (block.type === "lead") return `<p class="quoteLead" ${editAttrs(options, `${base}/text`)}>${escapeHtml(block.text)}</p>`;
+  if (block.type === "heading") return `<h3 class="quoteBlockHeading" ${editAttrs(options, `${base}/text`)}>${escapeHtml(block.text)}</h3>`;
+  if (block.type === "subheading") return `<h4 class="quoteBlockSubheading" ${editAttrs(options, `${base}/text`)}>${escapeHtml(block.text)}</h4>`;
+  if (block.type === "label") return `<h3 class="quoteTableTitle" ${editAttrs(options, `${base}/text`)}>${escapeHtml(block.text)}</h3>`;
+  if (block.type === "text") return `<div class="quoteText" ${editAttrs(options, `${base}/text`)}>${renderParagraphs(block.text)}</div>`;
+  if (block.type === "html") return `<div class="quoteText">${block.html || ""}</div>`;
+  if (block.type === "image") return `<figure class="quoteFlowFrame"><img src="${escapeAttr(block.src)}" alt="${escapeAttr(block.alt || "")}" /></figure>`;
+  if (block.type === "metrics") return renderMetrics(block.items || [], options, base);
+  if (block.type === "computedMetrics") return renderComputedMetrics(totals);
+  if (block.type === "cards") return renderCards(block, options, base);
+  if (block.type === "creatorVisuals") return renderCreatorVisuals(block);
+  if (block.type === "communityVisuals") return renderCommunityVisuals(block);
+  if (block.type === "tags") return renderTags(block.items || [], options, base);
+  if (block.type === "table") return renderTable(block, options, base);
+  if (block.type === "budget") return renderBudget(block, totals, options, base);
+  if (block.type === "bars") return renderBars(block.items || []);
+  return "";
+};
+
+const renderMetrics = (items, options, base = "") => {
+  const columns = Math.min(Math.max(items.length, 1), 4);
+  return `<div class="quoteGrid quoteGrid--${columns}">${items.map((item, index) => `
+    <div class="quoteMetric"><span ${editAttrs(options, `${base}/items/${index}/label`)}>${escapeHtml(item.label)}</span><strong ${editAttrs(options, `${base}/items/${index}/value`)}>${escapeHtml(item.value)}</strong></div>
+  `).join("")}</div>`;
+};
+
+const renderComputedMetrics = (totals) => {
+  return renderMetrics([
+    { label: "总发布数量", value: formatNumber(totals.count) },
+    { label: "预计播放", value: formatCompact(totals.views, true) },
+    { label: "预计花费", value: `$${formatNumber(totals.cost)}` }
+  ]);
+};
+
+const renderCards = (block, options, base) => {
+  const columns = Number(block.columns || 3);
+  return `<div class="quoteGrid quoteGrid--${Math.min(Math.max(columns, 2), 4)}">${(block.items || []).map((item, index) => `
+    <article class="quoteCard">
+      <span class="quoteCard__index">${pad(index + 1)}</span>
+      <div class="quoteCard__top">
+        <h3 ${editAttrs(options, `${base}/items/${index}/title`)}>${escapeHtml(item.title)}</h3>
+        <div class="quoteCard__icon" ${editAttrs(options, `${base}/items/${index}/icon`)}>${escapeHtml(item.icon || "")}</div>
+      </div>
+      <p ${editAttrs(options, `${base}/items/${index}/body`)}>${escapeHtml(item.body)}</p>
+    </article>
+  `).join("")}</div>`;
+};
+
+const renderTags = (items, options, base) => `<ul class="quoteTags">${items.map((item, index) => `<li ${editAttrs(options, `${base}/items/${index}`)}>${escapeHtml(item)}</li>`).join("")}</ul>`;
+
+const renderCreatorVisuals = (block) => {
+  const creatorImages = {
+    0: { avatar: 'creator-1-avatar.png', tiktok: 'creator-1-tiktok.png' },
+    1: { avatar: 'creator-2-avatar.png', tiktok: 'creator-2-tiktok.png' },
+    2: { avatar: 'creator-3-avatar.png', tiktok: 'creator-3-tiktok.png' },
+    3: { avatar: 'creator-4-avatar.png', tiktok: 'creator-4-tiktok.png' },
+    4: { avatar: 'creator-5-avatar.png', tiktok: 'creator-5-tiktok.png' }
+  };
+
+  return `
+  <section class="visualRef">
+    <div class="visualRef__head">
+      <h3>${escapeHtml(block.title || "达人画像视觉 Reference")}</h3>
+      <p>${escapeHtml(block.note || "")}</p>
+    </div>
+    <div class="creatorRefs">
+      ${(block.items || []).map((item, index) => {
+        const images = creatorImages[index] || creatorImages[0];
+        return `
+        <article class="creatorRef">
+          <div class="creatorRef__screen" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+            <!-- Real TikTok Screenshot -->
+            <div style="flex: 0 0 auto; overflow: hidden; border-bottom: 1px solid #e0e0e0;">
+              <img src="${images.tiktok}"
+                   alt="TikTok Profile Screenshot"
+                   style="width: 100%; height: auto; display: block; object-fit: contain; max-height: 500px;">
+            </div>
+
+            <!-- Profile Info Below Screenshot -->
+            <div style="padding: 16px; flex: 1;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="${images.avatar}"
+                       alt="${escapeHtml(item.handle)}"
+                       style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #e0e0e0;">
+                  <div>
+                    <strong style="font-size: 15px; display: flex; align-items: center; gap: 6px;">
+                      ${escapeHtml(item.handle || item.title)}
+                      <span style="color: #00acee; font-size: 12px;">✓</span>
+                    </strong>
+                    <div style="color: #999; font-size: 12px;">${escapeHtml(item.meta || "")}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div style="color: #00acee; font-size: 12px; line-height: 1.6; margin-bottom: 8px;">
+                ${(item.tags || []).map(tag => `<span>#${escapeHtml(tag)}</span>`).join(' ')}
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-top: 12px; font-size: 14px;">${escapeHtml(item.title)}</h4>
+          <p style="font-size: 13px; color: #666; margin: 8px 0;">${escapeHtml(item.body || "")}</p>
+        </article>
+        `;
+      }).join("")}
+    </div>
+  </section>
+  `;
+};
+
+const renderCommunityVisuals = (block) => `
+  <section class="visualRef">
+    <div class="visualRef__head">
+      <h3>${escapeHtml(block.title || "社群素材视觉 Reference")}</h3>
+      <p>${escapeHtml(block.note || "")}</p>
+    </div>
+    <div class="communityRefs">
+      ${(block.items || []).map((item) => `
+        <article class="communityRef">
+          <div class="communityRef__mock" style="background: #fff; border: none; padding: 14px; border-radius: 10px; box-shadow: 0 2px 8px rgba(12, 92, 230, 0.1);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e0e0e0;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #0c5ce6, #20c7ff); flex-shrink: 0;"></div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-weight: 800; font-size: 14px; color: #000000 !important;">
+                  ${escapeHtml(item.mockTitle || item.title)}
+                </div>
+                <div style="font-size: 12px; color: #000000 !important; margin-top: 2px; font-weight: 700;">
+                  ${escapeHtml(item.mockMeta || "")}
+                </div>
+              </div>
+            </div>
+            <div style="padding: 0 8px; margin-bottom: 12px;">
+              ${(item.points || []).map((point, idx) => `
+                <div style="font-size: 13px; line-height: 1.7; color: #000000 !important; margin-bottom: ${idx < (item.points || []).length - 1 ? '6px' : '0'}; font-weight: 700;">
+                  • ${escapeHtml(point)}
+                </div>
+              `).join("")}
+            </div>
+            <div style="display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid #e0e0e0;">
+              <button style="flex: 1; padding: 8px 6px; border: 1px solid #d0d0d0; background: #f9f9f9; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600; color: #333; transition: all 0.2s;">👍 赞</button>
+              <button style="flex: 1; padding: 8px 6px; border: 1px solid #d0d0d0; background: #f9f9f9; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600; color: #333; transition: all 0.2s;">💬 回复</button>
+              <button style="flex: 1; padding: 8px 6px; border: 1px solid #d0d0d0; background: #f9f9f9; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600; color: #333; transition: all 0.2s;">分享</button>
+            </div>
+          </div>
+          <h4 style="font-size: 15px; font-weight: 800; margin-top: 14px; color: #000000 !important;">${escapeHtml(item.title)}</h4>
+          <p style="font-size: 13px; color: #000000 !important; margin: 8px 0; line-height: 1.6; font-weight: 700;">${escapeHtml(item.body || "")}</p>
+        </article>
+      `).join("")}
+    </div>
+  </section>
+`;
+
+const renderTable = (block, options, base) => {
+  const modifier = /提报示例/.test(block.title || "") ? " quoteTableWrap--creatorExamples" : "";
+  return `
+    ${block.title ? `<h3 class="quoteTableTitle" ${editAttrs(options, `${base}/title`)}>${escapeHtml(block.title)}</h3>` : ""}
+    <div class="quoteTableWrap${modifier}">
+      <table class="quoteTable">
+        <thead><tr>${(block.columns || []).map((column, columnIndex) => `<th ${editAttrs(options, `${base}/columns/${columnIndex}`)}>${escapeHtml(column)}</th>`).join("")}</tr></thead>
+        <tbody>${(block.rows || []).map((row, rowIndex) => `<tr>${row.map((cell, cellIndex) => `<td ${editAttrs(options, `${base}/rows/${rowIndex}/${cellIndex}`)}>${renderTableCell(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+    </div>
+  `;
+};
+
+const renderTableCell = (cell) => {
+  const text = String(cell ?? "").trim();
+  if (/^https?:\/\/\S+$/i.test(text)) {
+    return `<a class="quoteLink" href="${escapeAttr(text)}" target="_blank" rel="noopener noreferrer">${escapeHtml(formatLinkLabel(text))}</a>`;
+  }
+  return escapeHtml(cell);
+};
+
+const formatLinkLabel = (url) => {
+  const tiktokHandle = url.match(/tiktok\.com\/@([^/?#]+)/i)?.[1];
+  if (tiktokHandle) return `@${tiktokHandle}`;
+  return url.replace(/^https?:\/\/(www\.)?/i, "");
+};
+
+const renderBudget = (block, totals, options, base) => {
+  const rows = block.rows || [];
+  return `
+    ${block.title ? `<h3 class="quoteTableTitle" ${editAttrs(options, `${base}/title`)}>${escapeHtml(block.title)}</h3>` : ""}
+    <div class="quoteTableWrap">
+      <table class="quoteTable">
+        <thead>
+          <tr><th>铺量配置</th><th>类型</th><th>细分/计费备注</th><th>总发布数量/月</th><th>预计播放</th><th>预计花费 ($)</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map((row, index) => `
+            <tr>
+              <td ${editAttrs(options, `${base}/rows/${index}/config`)}>${escapeHtml(row.config)}</td>
+              <td ${editAttrs(options, `${base}/rows/${index}/type`)}>${escapeHtml(row.type)}</td>
+              <td ${editAttrs(options, `${base}/rows/${index}/detail`)}>${escapeHtml([row.detail, row.billing].filter(Boolean).join("；"))}</td>
+              <td ${editAttrs(options, `${base}/rows/${index}/count`, true)}>${formatNumber(row.count)}</td>
+              <td ${editAttrs(options, `${base}/rows/${index}/views`, true)}>${formatViews(row.views)}</td>
+              <td ${editAttrs(options, `${base}/rows/${index}/cost`, true)}>${formatNumber(row.cost)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+        <tfoot><tr><td colspan="3">总计</td><td>${formatNumber(totals.count)}</td><td>${formatCompact(totals.views, true)}</td><td>$${formatNumber(totals.cost)}</td></tr></tfoot>
+      </table>
+    </div>
+    ${renderBudgetBars(rows)}
+  `;
+};
+
+const renderBudgetBars = (rows) => {
+  const max = Math.max(...rows.map((row) => Number(row.cost || 0)), 1);
+  return `<div class="quoteBars">${rows.map((row) => `
+    <div class="quoteBar">
+      <span>${escapeHtml(row.config)}</span>
+      <b style="width:${Math.max(6, Number(row.cost || 0) / max * 100)}%"></b>
+      <em>$${formatNumber(row.cost)}</em>
+    </div>
+  `).join("")}</div>`;
+};
+
+const renderBars = (items) => {
+  const max = Math.max(...items.map((item) => Number(item.value || 0)), 1);
+  return `<div class="quoteBars">${items.map((item) => `
+    <div class="quoteBar">
+      <span>${escapeHtml(item.label)}</span>
+      <b style="width:${Math.max(6, Number(item.value || 0) / max * 100)}%"></b>
+      <em>${escapeHtml(item.display || formatNumber(item.value))}</em>
+    </div>
+  `).join("")}</div>`;
+};
+
+const renderParagraphs = (text = "") => {
+  return String(text)
+    .split(/\n{2,}/)
+    .map((paragraph) => {
+      const trimmed = paragraph.trim();
+      if (!trimmed) return "";
+      if (trimmed.split("\n").every((line) => line.trim().startsWith("- "))) {
+        const items = trimmed.split("\n").map((line) => `<li>${escapeHtml(line.trim().slice(2))}</li>`).join("");
+        return `<ul>${items}</ul>`;
+      }
+      return `<p>${escapeHtml(trimmed).replace(/\n/g, "<br>")}</p>`;
+    })
+    .join("");
+};
+
+const parseNumber = (value) => Number(String(value || 0).replace(/[,$+]/g, "").replace(/M$/i, "000000").replace(/K$/i, "000"));
+const formatViews = (value) => typeof value === "string" && /[MK]\+?$/i.test(value) ? value : formatCompact(value);
+const trimDecimal = (value) => Number(value.toFixed(1)).toString();
+const pad = (index) => String(index).padStart(2, "0");
+const editAttrs = (options, path, number = false) => options?.editable ? `contenteditable="plaintext-only" spellcheck="false" data-edit-path="${escapeAttr(path)}"${number ? ' data-edit-number="true"' : ""}` : "";
+const escapeAttr = (value) => escapeHtml(value).replace(/"/g, "&quot;");
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  "\"": "&quot;",
+  "'": "&#39;"
+}[char]));
+
+      const doc = {
+  meta: {
+    project: "Broccoli Growing × Sweepstakes",
+    subtitle: "北美 TikTok Organic Growth 红人营销 + 社媒矩阵代运营方案",
+    client: "Sweepstakes 产品",
+    vendor: "Broccoli Growing",
+    platform: "TikTok",
+    cycle: "首期测试",
+    confidentiality: "本方案为定制合作报价，包含商业机密，请勿外传。",
+    pageType: "TT Social Media Proposal"
+  },
+  theme: "aero-tech",
+  sections: [
+    {
+      id: "cover",
+      title: "封面",
+      navTitle: "00 封面",
+      layout: "cover",
+      blocks: [
+        {
+          type: "lead",
+          text: "面向北美 GC/SC 双货币 Slots Sweepstakes 产品的 TikTok organic 增长方案，围绕矩阵测试、KOC/KOL 放大与社群承接，快速验证内容模型与转化路径。"
+        },
+        {
+          type: "metrics",
+          items: [
+            { label: "项目周期", value: "首期测试" },
+            { label: "平台", value: "TikTok" },
+            { label: "服务方", value: "Broccoli Growing" },
+            { label: "适用产品", value: "GC/SC Slots Sweepstakes" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "product",
+      title: "产品拆解",
+      navTitle: "01 产品拆解",
+      layout: "standard",
+      blocks: [
+        { type: "subheading", text: "1.1 产品模式" },
+        {
+          type: "text",
+          text: "本项目对应北美 Sweepstakes Casino / Social Casino 类产品，典型形态为 GC/SC 双货币 Slots 产品。因此社媒表达需要避开“赌博、赢钱、快速变现”的语境，转向“成人休闲娱乐、casino-style slots、daily bonus、rewards、free-to-play、no purchase necessary”等更稳妥的内容语言。\n\n目标受众由 Slots 熟悉人群、移动休闲游戏玩家、freebie / deal 人群、轻度线上娱乐用户与线下 casino 体验用户共同构成。"
+        },
+        { type: "subheading", text: "1.2 平台与合规边界" },
+        {
+          type: "html",
+          html: "<p>TikTok、Google、FTC 及各州监管对 gambling-like、sweepstakes、real-world rewards、influencer disclosure 均有明确要求。基于此，</p><p><strong>合规方面有以下原则：</strong></p><ul><li><strong>地域：</strong>禁投州、禁注册州、禁引流州以客户法务最终确认版本为准；默认排除客户确认的限制地区。</li><li><strong>年龄：</strong>内容仅面向成年人受众，不使用可能吸引未成年人的视觉、话题或达人。</li><li><strong>话术：</strong>避免 make money、guaranteed win、cash out hack、easy profit、bet、wager 等高风险表达。</li><li><strong>责任声明：</strong>内容表达以娱乐和产品规则说明为主，不承诺收益，不诱导过度使用。</li></ul><p><strong>内容方面具有以下两个原则：</strong></p><ul><li><strong>短期/有风险的内容</strong>仅用于矩阵号低成本测试和发布，不作为品牌长期主叙事。</li><li><strong>长期复用内容</strong>可以进入达人 brief、官方账号、社群 FAQ 和长期内容模板。</li></ul>"
+        }
+      ]
+    },
+    {
+      id: "goals",
+      title: "方案目标",
+      navTitle: "02 方案目标",
+      layout: "standard",
+      blocks: [
+        { type: "subheading", text: "2.1 目标拆解" },
+        {
+          type: "cards",
+          columns: 3,
+          items: [
+            {
+              title: "产品侧目标",
+              icon: "01",
+              body: "验证 TikTok 受众对 Sweepstakes 产品哪个维度的卖点最买单；收集评论区、私信和社群真实反馈；优化 bio link、置顶评论、达人 CTA、落地页首屏、FAQ 和社群承接话术。"
+            },
+            {
+              title: "内容侧目标",
+              icon: "02",
+              body: "A/B 测试短视频、图文轮播、reaction gameplay、POV/meme、规则解释型内容；在 slots 试玩、daily reward、legit check、Vegas-at-home、POV 娱乐梗中跑出 1-2 个主赛道。"
+            },
+            {
+              title: "达人侧目标",
+              icon: "03",
+              body: "验证哪些达人类型最适合承接 Sweepstakes 产品，并判断不同达人与内容模板之间的匹配关系。"
+            }
+          ]
+        },
+        { type: "subheading", text: "2.2 产品增长流示意图" },
+        {
+          type: "text",
+          text: "增长流以 GC/SC Slots Sweepstakes 的内容测试为起点：先用矩阵号验证素材与模板，再用 KOC/KOL 承接高信任表达，最后通过注册链路与社群反馈回收问题，进入下一轮内容迭代。"
+        },
+        {
+          type: "image",
+          src: "product_growth_flow_simplified.svg",
+          alt: "Sweepstakes GC/SC Slots 产品增长流示意图"
+        }
+      ]
+    },
+    {
+      id: "creators",
+      title: "达人画像与内容承接",
+      navTitle: "03 达人画像与内容承接",
+      layout: "standard",
+      blocks: [
+        {
+          type: "text",
+          text: "矩阵号与 KOC/KOL 的区别在于各达人画像的比例和风险承受能力不同：矩阵号可以承担更多内容测试和不确定方向，KOC/KOL 则优先承接更稳、更适合真人背书的方向。"
+        },
+        {
+          type: "table",
+          title: "首轮优先达人画像",
+          columns: ["达人画像", "推荐 BSOI", "主页长什么样", "受众长什么样"],
+          rows: [
+            ["Slots / Casino 体验型达人", "ICSR / DCSR", "主页长期出现 slots、Vegas、本地 casino、bonus round、jackpot reaction、手机 slots 试玩等内容。", "粉丝熟悉 slots 玩法，理解成本低，转化意图强，也更关注产品真实度和规则清晰度。"],
+            ["Freebie / Deal / Reward 达人", "ICNR / DCNR", "主页经常分享 freebie、deal、reward app、gift card、daily bonus、优惠活动。", "粉丝喜欢低门槛奖励、抽奖、优惠和 gift card，对“免费试试”“每日奖励”接受度高。"],
+            ["Mobile Gaming / Casual Game 达人", "ICNR / ICSR", "主页以手机游戏试玩、新 app 推荐、休闲小游戏体验、gameplay review 为主。", "粉丝习惯尝试新 app 和轻度游戏，容易被玩法、画面和即时反馈吸引。"],
+            ["Legit Check / Explainer 型达人", "DCNR / DENR", "主页常做 app review、产品测评、规则解释、避坑提醒、平台是否靠谱等内容。", "粉丝对 scam、规则、地区限制、兑换条件敏感，需要先被解释清楚。"],
+            ["Vegas / Lifestyle / 35+ Lifestyle 达人", "DCNR / DCSR", "主页包括 Vegas travel、casino night、本地娱乐、家庭晚间 routine、轻娱乐、消费分享等。", "粉丝能理解晚间放松、Vegas 氛围、成人休闲娱乐等场景，年龄通常更成熟。"]
+          ]
+        },
+        {
+          type: "table",
+          title: "第一轮内容方向设置",
+          columns: ["第一轮内容方向", "观看动机", "内容表达重点"],
+          rows: [
+            ["成人休闲场景：Vegas-at-home / 晚间放松", "用户看的不是规则，而是这个东西能不能自然进入我的日常娱乐。", "放进晚上看电视、周末放松、下班后刷手机、Vegas trip 后延续氛围等场景，表达为 casino-style entertainment。"],
+            ["真实试玩场景：我第一次试这个 slots app", "用户愿意看普通人试新 app，因为它有未知结果和即时反馈。", "以 first try / first 5 spins / app test 进入，规则信息只作为轻量补充。"],
+            ["奖励发现场景：今天有什么可以领", "用户愿意看今天有什么新东西/低门槛福利，而不是说明书。", "把 daily bonus、free coins、活动提醒包装成 reward discovery，避免赚钱、提现攻略等语境。"],
+            ["手气梗 / 反应场景：等一个 bonus round", "用户愿意看短平快的情绪反应、near miss 和朋友梗。", "围绕 slots 心理、near miss、daily spin、朋友反应做轻喜剧表达，避开上头、翻本、暴富等高风险词。"],
+            ["避坑测评场景：这个平台可靠吗", "用户不是想学规则，而是担心被骗，所以愿意看“我帮你看一下”。", "用 legit check / app review / red flags 包装规则解释，重点是建立信任。"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "service",
+      title: "服务内容",
+      navTitle: "04 服务内容",
+      layout: "standard",
+      blocks: [
+        { type: "subheading", text: "4.1 TikTok 矩阵内容测试" },
+        {
+          type: "text",
+          text: "矩阵号 90% 内容以 AI 生成素材和可复用官方素材为主，包括图文轮播、AI 场景短视频、字幕视频、meme 图、官方 gameplay、产品界面、奖励截图、FAQ 和 CTA 尾图。重点不是全部依赖 AI，而是建立可批量复用的素材库，降低 5000 条内容的制作成本。"
+        },
+        {
+          type: "table",
+          title: "初始核心内容模板",
+          columns: ["模板名称", "核心场景", "内容结构", "可前置复用素材"],
+          rows: [
+            ["T1 Today’s Bonus Check", "今天有什么奖励可以领", "今日奖励 hook → daily bonus / free coins 展示 → 简单参与提醒 → 轻 CTA", "官方 daily bonus 截图、free coins 素材、活动日历、CTA 尾图、AI 奖励卡片"],
+            ["T2 First 5 Spins", "普通用户第一次试玩新 slots app", "我试了一个新 slots app → 前几次 spin / 结果反馈 → 反应字幕 → 轻 CTA", "官方 gameplay 录屏、游戏画面素材、手机界面 mockup、反应字幕模板"],
+            ["T3 Vegas-at-home", "晚上在家获得一点 casino-style entertainment 氛围", "晚间/周末放松场景 → Vegas / casino-style 视觉 → 手机 slots 体验暗示 → 轻 CTA", "AI Vegas 氛围图、官方游戏画面、生活方式背景图、品牌安全 CTA 图"],
+            ["T4 Is This App Legit?", "用户担心平台是否靠谱，需要有人帮他判断", "疑问 hook → 规则/注意事项拆解 → eligible states / GC-SC / no purchase necessary 提醒 → 查看官方规则", "官方 FAQ、GC/SC 解释图、eligible states 说明、规则截图、checklist 模板"]
+          ]
+        },
+        { type: "subheading", text: "4.2 KOC/KOL Organic 推广" },
+        { type: "subheading", text: "4.2.1 达人画像与比例分配" },
+        {
+          type: "cards",
+          columns: 3,
+          items: [
+            { title: "Slots / Casino 体验型达人", icon: "30%", body: "高相关转化。主页有 slots、casino、bonus round、Vegas、本地 casino 等内容；粉丝理解 slots 玩法，评论区有真实游戏讨论。" },
+            { title: "Freebie / Deal / Reward 达人", icon: "20%", body: "奖励机制放大。主页有 freebie、deal、reward app、gift card、daily bonus 等内容；粉丝对低门槛奖励敏感。" },
+            { title: "Mobile Gaming / Casual Game 达人", icon: "20%", body: "泛游戏人群测试。主页有手机游戏试玩、新 app 测评、休闲游戏体验；粉丝愿意尝试新 app 和轻度游戏。" },
+            { title: "Vegas / Lifestyle / 35+ Lifestyle 达人", icon: "20%", body: "人群拓展。主页有 Vegas、casino night、成人休闲、晚间 routine 或成熟生活方式内容。" },
+            { title: "Legit Check / Explainer 型达人", icon: "10%", body: "信任建设。主页有 app review、避坑、产品测评、规则解释内容；适合解释 GC/SC、eligible states 和 no purchase necessary。" }
+          ]
+        },
+        {
+          type: "creatorVisuals",
+          title: "达人画像视觉 Reference",
+          note: "以下为页面气质参考，不等同于最终锁定名单。正式提报时可替换为真实 TikTok 主页截图或达人短名单截图。",
+          items: [
+            {
+              title: "Slots / Casino 体验型",
+              handle: "@slots_reaction",
+              meta: "casino night · bonus round · slots",
+              tags: ["Gameplay", "Bonus Round", "Vegas"],
+              body: "主页长期出现 slots、casino、bonus round，适合承接真实试玩与反应内容。",
+              colorA: "#39C7FF",
+              colorB: "#FF7A35"
+            },
+            {
+              title: "Freebie / Reward 型",
+              handle: "@daily_deal_finds",
+              meta: "freebie · reward app · daily bonus",
+              tags: ["Free Coins", "Daily Bonus", "Deal"],
+              body: "粉丝习惯领取低门槛奖励，适合承接 reward discovery 和活动提醒。",
+              colorA: "#7BE7C7",
+              colorB: "#1D74FF"
+            },
+            {
+              title: "Mobile Gaming 型",
+              handle: "@new_app_tester",
+              meta: "mobile games · app test · casual",
+              tags: ["First Try", "App Review", "Casual"],
+              body: "用新 app 试玩逻辑切入，重点讲玩法、画面和即时反馈。",
+              colorA: "#8ED7FF",
+              colorB: "#7C6BFF"
+            },
+            {
+              title: "Vegas / Lifestyle 型",
+              handle: "@vegas_weekend",
+              meta: "Vegas trip · weekend routine · 35+",
+              tags: ["Lifestyle", "Night In", "Vegas"],
+              body: "把产品放进晚间放松、周末娱乐和 Vegas 氛围延续场景。",
+              colorA: "#FFD38C",
+              colorB: "#FF6EA8"
+            },
+            {
+              title: "Legit Check / Explainer 型",
+              handle: "@app_legit_check",
+              meta: "app review · rules · red flags",
+              tags: ["FAQ", "Rules", "Trust"],
+              body: "适合解释 GC/SC、eligible states 和 no purchase necessary，降低用户疑虑。",
+              colorA: "#A7F8CE",
+              colorB: "#20C7FF"
+            }
+          ]
+        },
+        { type: "subheading", text: "4.2.2 KOC/KOL 核心内容方向" },
+        {
+          type: "cards",
+          columns: 4,
+          items: [
+            { title: "真实试玩体验", icon: "A", body: "达人提出“我试了一个新的 slots / casino-style app” → 展示真实打开或 gameplay 过程 → 讲第一感受 → 轻 CTA。" },
+            { title: "Daily Bonus / Reward 分享", icon: "B", body: "从“今天有什么可以领 / 有什么 daily bonus”切入 → 展示奖励机制或活动入口 → 提醒看官方规则 → 轻 CTA。" },
+            { title: "Legit Check / 避坑测评", icon: "C", body: "从“这个平台可靠吗 / 我帮你看一下”切入 → 解释 free-to-play、GC/SC、eligible states、no purchase necessary。" },
+            { title: "Vegas-at-home / 成人休闲场景", icon: "D", body: "从晚间放松、周末娱乐、Vegas 氛围延续等生活场景切入 → 带出 casino-style slots 体验 → 轻 CTA。" }
+          ]
+        },
+        {
+          type: "table",
+          title: "4.2.3 提报示例",
+          columns: ["博主", "价格参考 $", "画像类型", "内容建议"],
+          rows: [
+            ["https://www.tiktok.com/@couponwithkayla", "1500", "Freebie / Deal / Reward 达人", "适配「Daily Bonus / Reward Discovery」。从“今天有什么可以领 / daily bonus check”切入，强调 free coins、低门槛体验和官方规则；避免“赚钱/提现攻略”语境。"],
+            ["https://www.tiktok.com/@thesommerset", "2000", "Mobile Gaming / Casual Game 达人", "适配「新 app 试玩 / First 5 Spins」。用 mobile game review 语气讲“我试了一个 casino-style slots app”，重点放在玩法、画面和即时反馈；因受众可能偏年轻，需严格成人化表达。"],
+            ["https://www.tiktok.com/@travelruby", "1500", "Vegas / Lifestyle / 35+ Lifestyle 达人", "适配「Vegas-at-home / 成人休闲场景」。从 Vegas trip、casino night、晚间放松切入，把产品放进 casino-style entertainment，不强调兑换和收益。"],
+            ["https://www.tiktok.com/@mr.handpay", "1200", "Slots / Casino 体验型达人", "适配「真实试玩体验 / Bonus Round Reaction」。粉丝理解 slots 语境，适合展示 gameplay、first spins、bonus round；需控制“赢钱、jackpot、cash out”类高风险表达。"],
+            ["https://www.tiktok.com/@capricekayemm", "1000", "Slots / Casino 体验型达人（高风险相邻）", "适配「First Spins / Is This App Legit?」小比例测试。账号 bio 有 gambling 与 trading 语境，相关性高但风险也高，脚本需弱化收益、交易和投机联想，强调娱乐体验与官方规则。"],
+            ["https://www.tiktok.com/@noonietheceo", "1000", "Trading / 投机兴趣相邻达人（谨慎测试）", "不属于首选 casino/reward 画像，可作为小比例边界测试。适配「Legit Check / 低门槛体验解释」，重点讲规则透明和 eligible states；不建议讲 reward/cash/prize 期待。"],
+            ["https://www.tiktok.com/@lionlindaa", "3000", "Lifestyle / Daily Deals 达人", "高粉丝量主播，适配「Freebie / Deal Discovery」与「Daily Bonus 分享」。受众覆盖广泛，适合展示产品易用性、日常奖励机制和娱乐性；需强调 free-to-play 和官方规则合规性。"],
+            ["https://www.tiktok.com/@madison_ceo", "3000", "Community / Lifestyle 领袖达人", "社交影响力强，适配「Vegas-at-home 成人娱乐」和「社群信任建设」。可作为品牌背书达人，重点讲产品品质、用户体验和社区价值；避免高风险话术，强调负责任娱乐。"]
+          ]
+        },
+        { type: "subheading", text: "4.3 社群运营支持" },
+        {
+          type: "text",
+          text: "社群的核心价值，是承接 TikTok organic 流量中尚未转化但已经产生兴趣的用户，并维护老用户体验与忠诚度。社群建议仍由官方账号主导运营，我们提供的重点不是代替官方做完整社群管理，而是提供可复用的社群运营素材 Reference，帮助官方更稳定地完成日常触达、规则解释和活动承接。"
+        },
+        {
+          type: "table",
+          title: "社群素材支持 Reference",
+          columns: ["社群模块", "我们提供的素材支持 Reference", "重点边界"],
+          rows: [
+            ["Facebook Group", "daily bonus / free coins 帖子模板、活动日历、FAQ 帖、评论回复模板、用户故事模板", "适合低门槛承接泛用户，重点做日常提醒和基础信任建设"],
+            ["Discord VIP Group", "频道结构建议、活动公告模板、VIP 活动玩法、moderation 话术、周度复盘模板", "适合承接高意向用户，重点做活动参与、反馈收集和用户留存"],
+            ["评论 / 私信回复", "高频问题回复模板、风险词边界、eligible states / GC-SC / no purchase necessary 说明模板", "统一口径，降低客服压力，避免达人或矩阵号随意解释规则"],
+            ["活动内容素材", "bonus reminder、weekly challenge、game night、feedback room 等活动参考", "活动奖励和兑换机制需由客户侧最终确认后执行"]
+          ]
+        },
+        {
+          type: "communityVisuals",
+          title: "社群素材视觉 Reference",
+          note: "展示的是我们可交付的素材样式参考，而不是代替官方完成完整社群运营。",
+          items: [
+            {
+              title: "Facebook Group 帖子模板",
+              mockTitle: "Daily Bonus Reminder",
+              mockMeta: "group post template",
+              points: ["Today’s free coins reminder", "FAQ link + official rules", "Comment prompt"],
+              body: "适合日常提醒、基础信任建设和低门槛用户承接。",
+              colorA: "#39C7FF",
+              colorB: "#1D74FF"
+            },
+            {
+              title: "Discord VIP Group 活动公告",
+              mockTitle: "# weekly-events",
+              mockMeta: "channel structure + announcement",
+              points: ["VIP game night", "Feedback room", "Moderation note"],
+              body: "适合承接高意向用户，做活动参与、反馈收集和留存。",
+              colorA: "#7C6BFF",
+              colorB: "#39C7FF"
+            },
+            {
+              title: "评论 / 私信回复模板",
+              mockTitle: "Quick Reply Library",
+              mockMeta: "FAQ · risk wording · states",
+              points: ["GC/SC 是什么？", "我所在州能玩吗？", "No purchase necessary"],
+              body: "统一官方解释口径，降低客服压力，避免达人或矩阵号随意解释规则。",
+              colorA: "#A7F8CE",
+              colorB: "#2BCF8E"
+            },
+            {
+              title: "活动内容素材",
+              mockTitle: "Weekly Challenge Kit",
+              mockMeta: "calendar + creative prompt",
+              points: ["Bonus reminder", "Game night post", "Feedback room prompt"],
+              body: "提供活动参考、日历和素材模板，具体奖励机制由客户确认后执行。",
+              colorA: "#FFD38C",
+              colorB: "#FF6EA8"
+            }
+          ]
+        },
+        {
+          type: "text",
+          text: "社群反馈也会反向进入内容迭代。如果评论区和群内反复出现“这个平台可靠吗”“GC/SC 是什么”“我所在州能玩吗”“free coins 怎么领”等问题，这些问题会被整理为下一轮矩阵号和 KOC/KOL 的内容选题。"
+        }
+      ]
+    },
+    {
+      id: "budget",
+      title: "方案报价/月",
+      navTitle: "05 方案报价/月",
+      layout: "standard",
+      blocks: [
+        {
+          type: "metrics",
+          items: [
+            { label: "总发布数量", value: "约 5,020 条" },
+            { label: "预计播放", value: "5M+" },
+            { label: "总报价", value: "$120,000" }
+          ]
+        },
+        {
+          type: "table",
+          title: "铺量配置及预估花费",
+          columns: ["账号类型", "账号个数", "发布数量", "总发布数量", "预计播放", "结算方式", "总报价"],
+          rows: [
+            ["TikTok 矩阵号", "200 个账号", "25 条/个/月", "5000 条", "3M", "$8/条", "$40,000"],
+            ["KOC/KOL", "15-30 个", "1 条/个", "约 20 条", "2M+", "CPM = 40", "$80,000"],
+            ["合计", "约 220", "-", "约 5020 条", "5M+", "-", "$120,000"]
+          ]
+        },
+        {
+          type: "text",
+          text: "- 矩阵号报价已包含内容模板执行、批量发布、基础数据整理和周度策略反馈。\n- KOC/KOL 报价为 organic 流量估算，包含达人筛选、沟通、brief、内容审核、发布跟进与效果复盘。\n- 最终执行需以客户确认的产品信息、可运营地区、达人档期和平台审核结果为准。"
+        }
+      ]
+    },
+    {
+      id: "thanks",
+      title: "感谢页",
+      navTitle: "06 感谢页",
+      layout: "thanks",
+      blocks: [
+        {
+          type: "text",
+          text: "期待与 Sweepstakes 项目携手\n共创北美 TikTok organic 增长路径。"
+        }
+      ]
+    }
+  ]
+};
+      document.documentElement.dataset.theme = doc.theme;
+      document.querySelector("#quote-root").innerHTML = renderQuote(doc);
+
+      // 导航隐藏/显示功能
+      function initializeNavToggle() {
+        const quotePage = document.querySelector('.quotePage');
+        const quoteNav = document.querySelector('.quoteNav');
+
+        // 默认隐藏导航
+        quotePage.classList.add('nav-hidden');
+        quoteNav.classList.add('hidden');
+
+        // 创建菜单切换按钮
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'navToggleBtn';
+        toggleBtn.innerHTML = '<span></span><span></span><span></span>';
+        toggleBtn.setAttribute('aria-label', '切换导航菜单');
+        document.body.appendChild(toggleBtn);
+
+        // 总是显示toggle按钮
+        toggleBtn.style.display = 'flex';
+
+        // 切换菜单
+        toggleBtn.addEventListener('click', () => {
+          quoteNav.classList.toggle('show');
+          toggleBtn.classList.toggle('active');
+        });
+
+        // 点击导航链接后关闭菜单
+        document.querySelectorAll('.quoteNav__link').forEach(link => {
+          link.addEventListener('click', () => {
+            quoteNav.classList.remove('show');
+            toggleBtn.classList.remove('active');
+          });
+        });
+
+        // 点击页面其他地方关闭菜单
+        document.addEventListener('click', (e) => {
+          if (!quoteNav.contains(e.target) && !toggleBtn.contains(e.target)) {
+            quoteNav.classList.remove('show');
+            toggleBtn.classList.remove('active');
+          }
+        });
+      }
+
+      // 导航交互和平滑滚动
+      function initializeNavigation() {
+        const navLinks = document.querySelectorAll('.quoteNav__link');
+        const sections = document.querySelectorAll('.quoteSection');
+
+        // 处理导航链接点击
+        navLinks.forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const sectionId = link.getAttribute('href')?.substring(1);
+            if (sectionId) {
+              const target = document.getElementById(sectionId);
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                updateActiveNav(sectionId);
+              }
+            }
+          });
+        });
+
+        // 监听滚动以更新导航高亮
+        const observerOptions = {
+          root: null,
+          rootMargin: '-50% 0px -50% 0px',
+          threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              updateActiveNav(entry.target.id);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach((section) => observer.observe(section));
+
+        function updateActiveNav(sectionId) {
+          navLinks.forEach((link) => {
+            const href = link.getAttribute('href');
+            if (href === `#${sectionId}`) {
+              link.classList.add('active');
+              // 触发一个小的脉冲动画
+              link.style.animation = 'none';
+              setTimeout(() => {
+                link.style.animation = '';
+              }, 10);
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      }
+
+      // 添加链接点击效果
+      function initializeLinkInteractions() {
+        const links = document.querySelectorAll('a[href^="http"], .quoteNav__link');
+        links.forEach((link) => {
+          link.addEventListener('click', function(e) {
+            // 添加点击涟漪效果的类
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+              this.style.transform = '';
+            }, 100);
+          });
+        });
+      }
+
+      // 为滚动进入视口的元素添加动画
+      function initializeScrollAnimations() {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px 0px -100px 0px',
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.animation = 'fadeInUp 0.7s ease-out forwards';
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        // 观察表格、指标卡片等关键元素
+        document.querySelectorAll('.quoteTableWrap, .visualRef').forEach((el) => {
+          el.style.opacity = '0';
+          observer.observe(el);
+        });
+      }
+
+      // 增强 mockup 卡片，添加逼真的界面元素
+      function enhanceCreatorMockups() {
+        document.querySelectorAll('.creatorRef').forEach((card, index) => {
+          const hero = card.querySelector('.creatorRef__hero');
+          if (!hero) return;
+
+          // 创建 TikTok 风格的视频统计信息
+          const stats = ['2.3M', '482K', '156K', '89K', '234K'][index] || '1.2M';
+          const statsText = `▶ ${stats} 👍 ${Math.floor(Math.random() * 500) + 100}K`;
+          hero.setAttribute('data-stats', statsText);
+        });
+      }
+
+
+      // 添加返回顶部按钮
+      function initializeScrollToTop() {
+        // 创建返回顶部按钮
+        const scrollTopBtn = document.createElement('button');
+        scrollTopBtn.innerHTML = '↑';
+        scrollTopBtn.setAttribute('aria-label', '返回顶部');
+        scrollTopBtn.style.cssText = `
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          width: 50px;
+          height: 50px;
+          border: 2px solid rgba(12, 92, 230, 0.4);
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(10px);
+          color: var(--accent-strong);
+          font-size: 24px;
+          font-weight: bold;
+          cursor: pointer;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          z-index: 999;
+        `;
+
+        document.body.appendChild(scrollTopBtn);
+
+        // 监听滚动
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 300) {
+            scrollTopBtn.style.opacity = '1';
+            scrollTopBtn.style.visibility = 'visible';
+          } else {
+            scrollTopBtn.style.opacity = '0';
+            scrollTopBtn.style.visibility = 'hidden';
+          }
+        });
+
+        // 点击返回顶部
+        scrollTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 悬停效果
+        scrollTopBtn.addEventListener('mouseenter', () => {
+          scrollTopBtn.style.background = 'rgba(12, 92, 230, 0.12)';
+          scrollTopBtn.style.transform = 'scale(1.1)';
+          scrollTopBtn.style.boxShadow = '0 8px 24px rgba(12, 92, 230, 0.2)';
+        });
+
+        scrollTopBtn.addEventListener('mouseleave', () => {
+          scrollTopBtn.style.background = 'rgba(255, 255, 255, 0.9)';
+          scrollTopBtn.style.transform = 'scale(1)';
+          scrollTopBtn.style.boxShadow = 'none';
+        });
+      }
+
+      // 页面加载完成后初始化
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+            initializeNavToggle();
+            initializeNavigation();
+            initializeLinkInteractions();
+            initializeScrollToTop();
+            initializeScrollAnimations();
+            enhanceCreatorMockups();
+          }, 100);
+        });
+      } else {
+        setTimeout(() => {
+          initializeNavToggle();
+          initializeNavigation();
+          initializeLinkInteractions();
+          initializeScrollToTop();
+          initializeScrollAnimations();
+          enhanceCreatorMockups();
+        }, 100);
+      }
+    </script>
+  </body>
+</html>

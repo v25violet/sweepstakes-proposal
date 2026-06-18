@@ -1,0 +1,201 @@
+<svg width="1440" height="960" viewBox="0 0 1440 960" xmlns="http://www.w3.org/2000/svg"
+     font-family="'PingFang SC','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFCFF"/>
+      <stop offset="0.58" stop-color="#EEF7FF"/>
+      <stop offset="1" stop-color="#FFF2E9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="#F5FAFF" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7EE8FF"/>
+      <stop offset="1" stop-color="#1D74FF"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD58D"/>
+      <stop offset="1" stop-color="#FF6A2A"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A7F8CE"/>
+      <stop offset="1" stop-color="#2BCF8E"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC8E1"/>
+      <stop offset="1" stop-color="#FF6EA8"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8D1FF"/>
+      <stop offset="1" stop-color="#7C6BFF"/>
+    </linearGradient>
+    <filter id="softShadow" x="-18%" y="-18%" width="136%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#274570" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#FFFFFF" flood-opacity="0.72"/>
+    </filter>
+    <filter id="iconShadow" x="-32%" y="-32%" width="164%" height="174%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#274570" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#FF7A35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { fill:#111827; letter-spacing:0; }
+      .title { font-size:35px; font-weight:850; }
+      .sub { font-size:15px; fill:#536174; }
+      .h { font-size:18px; font-weight:850; }
+      .h2 { font-size:15px; font-weight:820; }
+      .m { font-size:13px; fill:#39475A; }
+      .s { font-size:12px; fill:#536174; }
+      .xs { font-size:10.5px; fill:#637083; }
+      .tiny { font-size:9.5px; fill:#6B7788; }
+      .panel { fill:url(#glass); stroke:#D8E4F2; stroke-width:1.15; filter:url(#softShadow); }
+      .chip { fill:#F7FBFF; stroke:#DCE8F5; stroke-width:1; }
+      .line { fill:none; stroke:#FF7A35; stroke-width:1.8; marker-end:url(#arrow); }
+      .softLine { fill:none; stroke:#B8C8DA; stroke-width:1.3; stroke-dasharray:6 8; }
+      .grid { stroke:#DDEAF6; stroke-width:1; opacity:.52; }
+      .sectionLabel { font-size:11px; font-weight:850; fill:#0C5CE6; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#bg)"/>
+  <g>
+    <path class="grid" d="M80 154H1360M80 294H1360M80 434H1360M80 574H1360M80 714H1360M80 854H1360"/>
+    <path class="grid" d="M180 106V872M360 106V872M540 106V872M720 106V872M900 106V872M1080 106V872M1260 106V872"/>
+  </g>
+
+  <text x="720" y="58" text-anchor="middle" class="title">产品增长流 · Sweepstakes GC/SC Slots</text>
+  <text x="720" y="90" text-anchor="middle" class="sub">素材拆解 → 模板生产 → 矩阵测试 → 达人放大 → 注册激活 → 社群反馈，形成可持续迭代闭环。</text>
+
+  <g id="core" transform="translate(512,230)">
+    <path d="M208 0 L388 104 L388 312 L208 416 L28 312 L28 104Z" fill="#FFFFFF" stroke="#D8E4F2" stroke-width="1.35" filter="url(#softShadow)"/>
+    <path d="M208 48 L334 120 L334 268 L208 340 L82 268 L82 120Z" fill="#F6FAFF" stroke="#CFE0F2" stroke-width="1"/>
+    <circle cx="208" cy="206" r="78" fill="url(#orange)" filter="url(#iconShadow)"/>
+    <text x="208" y="184" text-anchor="middle" font-size="11" font-weight="850" fill="#793214">SWEEPSTAKES CORE</text>
+    <text x="208" y="211" text-anchor="middle" font-size="22" font-weight="850" fill="#FFFFFF">GC/SC Slots</text>
+    <text x="208" y="238" text-anchor="middle" font-size="11" fill="#793214">内容评分 / 合规边界 / 转化反馈</text>
+
+    <rect x="66" y="76" width="124" height="32" rx="16" class="chip"/>
+    <rect x="226" y="76" width="124" height="32" rx="16" class="chip"/>
+    <rect x="66" y="306" width="124" height="32" rx="16" class="chip"/>
+    <rect x="226" y="306" width="124" height="32" rx="16" class="chip"/>
+    <text x="128" y="97" text-anchor="middle" class="xs">18+ 成人语境</text>
+    <text x="288" y="97" text-anchor="middle" class="xs">Eligible States</text>
+    <text x="128" y="327" text-anchor="middle" class="xs">No Purchase Necessary</text>
+    <text x="288" y="327" text-anchor="middle" class="xs">CTA / Link / FAQ</text>
+  </g>
+
+  <g id="source" transform="translate(70,170)">
+    <rect width="344" height="224" rx="24" class="panel"/>
+    <rect x="28" y="30" width="52" height="52" rx="16" fill="url(#blue)" filter="url(#iconShadow)"/>
+    <text x="104" y="48" class="sectionLabel">01</text>
+    <text x="104" y="72" class="h">内容素材池</text>
+    <text x="32" y="112" class="m">把产品素材拆成可重复组合的内容原子。</text>
+    <rect x="32" y="134" width="126" height="30" rx="15" class="chip"/>
+    <rect x="178" y="134" width="126" height="30" rx="15" class="chip"/>
+    <text x="95" y="154" text-anchor="middle" class="xs">官方素材</text>
+    <text x="241" y="154" text-anchor="middle" class="xs">AI 生成素材</text>
+    <text x="32" y="184" class="s">素材类型：gameplay、daily bonus、free coins、</text>
+    <text x="32" y="204" class="s">Vegas-at-home、FAQ、CTA 尾图、活动截图。</text>
+  </g>
+
+  <g id="template" transform="translate(450,126)">
+    <rect width="540" height="144" rx="24" class="panel"/>
+    <rect x="28" y="32" width="52" height="52" rx="16" fill="url(#orange)" filter="url(#iconShadow)"/>
+    <text x="104" y="48" class="sectionLabel">02</text>
+    <text x="104" y="72" class="h">内容模板引擎</text>
+    <text x="104" y="98" class="m">把素材组织成可批量执行的内容模板。</text>
+    <rect x="300" y="26" width="70" height="42" rx="14" fill="#FFF4EA" stroke="#FFD5BE"/>
+    <rect x="386" y="26" width="70" height="42" rx="14" fill="#EDF8FF" stroke="#CFEAFF"/>
+    <rect x="472" y="26" width="40" height="42" rx="14" fill="#FFF0F7" stroke="#FFD2E5"/>
+    <text x="335" y="52" text-anchor="middle" class="xs">场景</text>
+    <text x="421" y="52" text-anchor="middle" class="xs">结构</text>
+    <text x="492" y="52" text-anchor="middle" class="xs">边界</text>
+    <text x="104" y="124" class="s">场景：bonus / legit / Vegas；结构：Hook → 体验 → 规则提醒 → 轻 CTA。</text>
+  </g>
+
+  <g id="matrix" transform="translate(1032,170)">
+    <rect width="338" height="224" rx="24" class="panel"/>
+    <rect x="28" y="30" width="52" height="52" rx="16" fill="url(#green)" filter="url(#iconShadow)"/>
+    <text x="104" y="48" class="sectionLabel">03</text>
+    <text x="104" y="72" class="h">TikTok 矩阵测试</text>
+    <text x="32" y="112" class="m">200 个账号 / 5000 条内容低成本跑量。</text>
+    <rect x="32" y="134" width="76" height="48" rx="14" class="chip"/>
+    <rect x="130" y="134" width="76" height="48" rx="14" class="chip"/>
+    <rect x="228" y="134" width="76" height="48" rx="14" class="chip"/>
+    <text x="70" y="155" text-anchor="middle" class="h2">A</text>
+    <text x="70" y="174" text-anchor="middle" class="tiny">first spins</text>
+    <text x="168" y="155" text-anchor="middle" class="h2">B</text>
+    <text x="168" y="174" text-anchor="middle" class="tiny">reward</text>
+    <text x="266" y="155" text-anchor="middle" class="h2">C</text>
+    <text x="266" y="174" text-anchor="middle" class="tiny">legit check</text>
+    <text x="32" y="208" class="s">保留高互动、高点击、高评论问题模板，淘汰高风险表达。</text>
+  </g>
+
+  <g id="kol" transform="translate(1026,492)">
+    <rect width="344" height="226" rx="24" class="panel"/>
+    <rect x="28" y="30" width="52" height="52" rx="16" fill="url(#pink)" filter="url(#iconShadow)"/>
+    <text x="104" y="48" class="sectionLabel">04</text>
+    <text x="104" y="72" class="h">KOC/KOL 放大</text>
+    <text x="32" y="112" class="m">用真人信任感承接矩阵里跑出的优胜模板。</text>
+    <path d="M56 136 H288 L258 174 H86Z" fill="url(#orange)" opacity=".92"/>
+    <path d="M82 184 H262 L236 216 H108Z" fill="url(#blue)" opacity=".88"/>
+    <text x="172" y="160" text-anchor="middle" font-size="12" font-weight="850" fill="#fff">Slots / Reward / Vegas</text>
+    <text x="172" y="204" text-anchor="middle" font-size="12" font-weight="850" fill="#fff">Gaming / Explainer</text>
+    <text x="32" y="232" class="s">达人只承接更稳、更适合长期复用的表达。</text>
+  </g>
+
+  <g id="conversion" transform="translate(448,684)">
+    <rect width="544" height="170" rx="24" class="panel"/>
+    <rect x="28" y="34" width="64" height="46" rx="15" fill="url(#blue)" filter="url(#iconShadow)"/>
+    <rect x="140" y="34" width="64" height="46" rx="15" fill="url(#orange)" filter="url(#iconShadow)"/>
+    <rect x="252" y="34" width="64" height="46" rx="15" fill="url(#green)" filter="url(#iconShadow)"/>
+    <rect x="364" y="34" width="64" height="46" rx="15" fill="url(#pink)" filter="url(#iconShadow)"/>
+    <text x="60" y="63" text-anchor="middle" class="h2" fill="#fff">内容</text>
+    <text x="172" y="63" text-anchor="middle" class="h2" fill="#fff">Link</text>
+    <text x="284" y="63" text-anchor="middle" class="h2" fill="#fff">注册</text>
+    <text x="396" y="63" text-anchor="middle" class="h2" fill="#fff">留存</text>
+    <text x="32" y="112" class="h">05 注册与激活承接</text>
+    <text x="32" y="140" class="s">承接 bio link、置顶评论、落地页首屏、FAQ、eligible states 和社群入口。</text>
+  </g>
+
+  <g id="community" transform="translate(70,492)">
+    <rect width="344" height="226" rx="24" class="panel"/>
+    <rect x="28" y="30" width="52" height="52" rx="16" fill="url(#violet)" filter="url(#iconShadow)"/>
+    <text x="104" y="48" class="sectionLabel">06</text>
+    <text x="104" y="72" class="h">社群反馈回流</text>
+    <text x="32" y="112" class="m">把评论、私信和社群问题整理成下一轮内容选题。</text>
+    <rect x="32" y="134" width="280" height="28" rx="14" class="chip"/>
+    <rect x="32" y="170" width="280" height="28" rx="14" class="chip"/>
+    <text x="172" y="153" text-anchor="middle" class="xs">“这个平台可靠吗？” “GC/SC 是什么？”</text>
+    <text x="172" y="189" text-anchor="middle" class="xs">“我所在州能玩吗？” “free coins 怎么领？”</text>
+    <text x="32" y="218" class="s">这些问题回流到矩阵号和 KOC/KOL 的内容迭代。</text>
+  </g>
+
+  <g id="rhythm" transform="translate(446,884)">
+    <rect width="548" height="48" rx="24" fill="#FFFFFF" stroke="#D8E4F2" filter="url(#softShadow)"/>
+    <circle cx="54" cy="24" r="17" fill="url(#blue)"/>
+    <circle cx="190" cy="24" r="17" fill="url(#orange)"/>
+    <circle cx="354" cy="24" r="17" fill="url(#green)"/>
+    <circle cx="494" cy="24" r="17" fill="url(#pink)"/>
+    <text x="54" y="28" text-anchor="middle" class="tiny" fill="#fff">W1</text>
+    <text x="190" y="28" text-anchor="middle" class="tiny" fill="#fff">W2</text>
+    <text x="354" y="28" text-anchor="middle" class="tiny" fill="#fff">W3</text>
+    <text x="494" y="28" text-anchor="middle" class="tiny" fill="#fff">Next</text>
+    <text x="120" y="29" text-anchor="middle" class="xs">模板测试</text>
+    <text x="272" y="29" text-anchor="middle" class="xs">达人放大</text>
+    <text x="424" y="29" text-anchor="middle" class="xs">复盘迭代</text>
+  </g>
+
+  <g id="connectors">
+    <path d="M414 286 C454 258 486 244 544 240" class="line"/>
+    <path d="M990 210 C1010 218 1018 224 1032 236" class="line"/>
+    <path d="M1204 394 C1240 434 1228 468 1190 492" class="line"/>
+    <path d="M1026 632 C974 670 940 684 894 706" class="line"/>
+    <path d="M448 762 C388 746 356 712 336 686" class="line"/>
+    <path d="M414 584 C468 470 500 398 548 338" class="line"/>
+    <path d="M720 270 C720 376 720 578 720 684" class="softLine"/>
+    <path d="M720 854 C720 866 720 874 720 884" class="softLine"/>
+  </g>
+</svg>
